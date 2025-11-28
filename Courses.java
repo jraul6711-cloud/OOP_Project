@@ -74,6 +74,17 @@ public class Courses
 			    }
 			}
 
+		   // Average grade
+		   public double average() {
+			   int total = 0;
+			   double average = 0;
+			   for (Student student : enrolledStudents.values()) {
+				   total += student.grade;
+				   average = total / enrolledStudents.size();
+			   }
+			   return average;
+		   } // average
+		   
 		   
 		   
 		   
