@@ -85,7 +85,27 @@ public class Courses
 			   return average;
 		   } // average
 		   
-		   
+		   // to know if there a studente is above average
+		   public void aboveAverage() {
+			   int total = 0;
+			   double average = 0;
+			   for (Student student : enrolledStudents.values()) {
+				   total += student.grade;
+				   average = total / enrolledStudents.size();
+			   }
+			   
+			   for  (Student student : enrolledStudents.values()) {
+				   if (student.grade > average) {
+					   System.out.println(student.firstName + " " + student.lastName + ": ABOVE average (" + student.grade + ")");
+				   }
+				   else if (student.grade == average) {
+					   System.out.println(student.firstName + " " + student.lastName + ": EXACTLY average (" + student.grade + ")");
+				   }
+				   else {
+					   System.out.println(student.firstName + " " + student.lastName + ": BELOW average (" + student.grade + ")");
+				   } // else
+			   }
+		   }// above average
 		   
 		   
 } // class Courses
