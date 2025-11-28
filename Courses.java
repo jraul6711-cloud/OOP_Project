@@ -16,32 +16,65 @@ public class Courses
     	enrolledStudents.put( "05", new Student( "Karen Nayeli", "Córdova Mariscal", 79803, 90, 5 ) );
     }
     
+    /* Mi metodo fallido
 	  public void enroll(Student studentId) {
 	    	Student student = enrolledStudents.get(studentId);
 	    	enrolledStudents.put(courseName, student);
 	    System.out.println(student);
-		   } // enroll
+		   } // enroll */
+		    public void enroll(Student student) {
+		        String key = String.valueOf(student.registration);  // use registration as ID
+		        enrolledStudents.put(key, student);
+		    }
 
-		 public void unEnroll(Student studentId) {
+		    /* mi metodo fallido
+		    public void unEnroll(Student studentId) {
 			   Student student = enrolledStudents.get(studentId);
 			   enrolledStudents.remove(courseName, student);
 			   //TODO remove this student from the collection
 		       // Hint: check if that really is this student
-		   } // unenroll
+		   } // unenroll */
+		    
+		    public void unEnroll(Student student) {
+		        String key = String.valueOf(student.registration);
+
+		        // Only remove if it is the exact same student
+		        if (enrolledStudents.containsKey(key)) {
+		            Student stored = enrolledStudents.get(key);
+		            if (stored.equals(student)) {
+		                enrolledStudents.remove(key);
+		            }
+		        }
+		    }
 		   
 		   	public int countStudents() {
 			   return enrolledStudents.size();
 		   } // coutn students
 		   
-		   public void bestGrade() {
+		   public int bestGrade() {
 		      int best = 0;
 		       for (Student student: enrolledStudents.values()) {
 		    	  if (student.grade > best) {
 		    	  best = student.grade; 
 		    	   }// if grade > best, best = grade
 		      } // pseudo foreach
-		       System.out.println(best);
+		       return best;
 		      // return best;
 		   } // best grade
+		   
+		   // overload
+		   public void enroll(Student[] students) {
+			    if (students == null) return;
+
+			    for (Student student : students) {
+			        if (student != null) {
+			            String key = String.valueOf(student.registration);
+			            enrolledStudents.put(key, student);  
+			        }
+			    }
+			}
+
+		   
+		   
 		   
 } // class Courses
